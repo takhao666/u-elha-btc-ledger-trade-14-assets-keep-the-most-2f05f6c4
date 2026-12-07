@@ -9,9 +9,15 @@ is worth more than a win given back. See STRATEGY.md for the full rules.
 
 ## How it decides
 
-- **Entry:** buy 33% of total holdings when the candle's close sits above the
+- **Entry:** buy up to 33% of total holdings when the candle's close sits above the
   asset's 96-close (~24h) EMA *and* that EMA has risen over the last 24 closes
-  (6h). Both must hold, so falling markets and flat bounces stay in BTC.
+  (6h). Both must hold, so falling markets and flat bounces stay in BTC. The buy
+  is sized to the money that is actually there: never more than the BTC balance
+  less the buys still waiting to fill, and never below the 20% minimum trade —
+  entries land on different steps as each asset's trend turns, so a fixed 33%
+  could ask for more BTC than is left once the earlier entries have appreciated.
+  The bot tracks its own balance and positions in exact integers, the way the
+  replay counts them, so every buy it sends is fillable.
 - **Exit:** sell 100% when the close falls 5% below the highest close since
   entry (trailing stop) or 4% below the entry fill price (hard stop). After an
   exit the asset cools down for 8 steps (2h) before it may be entered again.
